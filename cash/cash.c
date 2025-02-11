@@ -27,4 +27,5 @@ int calculate_quarters(int change)
    }
    return quarters;
 }
+printf(change)
 
