@@ -10,7 +10,11 @@ int main(void)
 {    int change;
      do{
    change=get_int("Change owed:");
+     }
        while(change<0);
+
+       int quarters=calculate_quarters(change);
+       change=change-(quarters*25);
 }
 
 int calculate_quarters(int change)
@@ -24,4 +28,3 @@ int calculate_quarters(int change)
    return quarters;
 }
 
-}
