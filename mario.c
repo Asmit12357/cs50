@@ -1,21 +1,23 @@
-#include <cs50.h>
 #include <stdio.h>
 
-void print_row(int bricks);
-
-int main(void)
-
+int main()
 {
-    int height = get_int("what is the height of the pyramid?");
-        for (int i = 0; i < height; i++)
+    int rows = 5;
 
-    print_row(i);
-}
-void print_row(int bricks)
-{
-    for (int i = 0; i < bricks; i++)
-    {
-        printf("#");
+    // first loop is for printing the rows
+    for (int i = 0; i < rows; i++) {
+
+        // loop for printing leading whitespaces
+        for (int j = 0; j < 2 * (rows - i) - 1; j++) {
+            printf(" ");
+        }
+
+        // loop for printing * character
+        for (int k = 0; k <= i; k++) {
+            printf("* ");
+        }
+        printf("\n");
     }
-    printf("\n");
+    return 0;
 }
+
