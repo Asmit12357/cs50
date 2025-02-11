@@ -15,6 +15,7 @@ int main(void)
 
        int quarters=calculate_quarters(change);
        change=change-(quarters*25);
+       printf("%i\n"change)
 }
 
 int calculate_quarters(int change)
@@ -27,5 +28,5 @@ int calculate_quarters(int change)
    }
    return quarters;
 }
-printf(change)
+
 
