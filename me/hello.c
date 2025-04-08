@@ -1,8 +1,17 @@
 #include <stdio.h>
 #include <cs50.h>
 
+void print_column(int height);
 int main(void)
 {
-    string name=get_string("what's your name?\n");
-    printf("hello, %s\n",name);
+   int h=get_int("height:");
+   print_column(h);
+}
+
+void print_column(int height)
+{
+    for(int i=0;i<=height;i++)
+    {
+        printf("#\n");
+    }
 }
