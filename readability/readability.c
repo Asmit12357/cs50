@@ -2,12 +2,29 @@
 #include <cs50.h>
 #include <string.h>
 #include <math.h>
+#include <ctype.h>
 
-int count_all(string text);
 int main(void)
 {
-    string text=get_string("enter the text:");
-    count_all(text);
+    int letters=0;
+    int words=1;
+    int sentences=0;
+        for(int i=0;i<strlen(text);i++)
+    {
+        if(isalpha(text[i]))
+        {
+            letters++;
+        }
+        else if(text[i]==' ')
+        {
+            words++;
+        }
+        else if(text[i]=='.'||text[i]=='?'||text[i]=='!')
+        {
+            sentences++;
+        }
+    }
+    string text=get_string("Text:");
     float L=letters/(float) words*100;
     float S=sentences/(float) words*100;
     int index=0.0588 * L - 0.296 * S - 15.8;
@@ -22,29 +39,5 @@ int main(void)
     else
     {
         printf("Grade %d",index);
-    }
-}
-
-
-
-int count_all(string text)
-{
-    int letters=0;
-    int words=1;
-    int sentences=0;
-    for(int i=0;i<strlen(text);i++)
-    {
-        if(isalpha(text[i]))
-        {
-            letters++;
-        }
-        else if(text[i]==' ')
-        {
-            words++;
-        }
-        else if(text[i]=='.'||text[i]=='?'||text[i]=='!')
-        {
-            sentences++;
-        }
     }
 }
