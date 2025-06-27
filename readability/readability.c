@@ -2,6 +2,9 @@
 #include <cs50.h>
 #include <string.h>
 
+int count_letters(string text);
+int count_words(string word);
+int count_sentences(string sentences);
 int grade(string word);
 int main(void)
 {
@@ -16,3 +19,5 @@ int grade(string word)
     printf("grade is %d",grade);
     return 0;
 }
+
+int count_letters(string text)
