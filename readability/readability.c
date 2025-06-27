@@ -21,3 +21,6 @@ int grade(string word)
 }
 
 int count_letters(string text)
+{
+    
+}
