@@ -2,9 +2,7 @@
 #include <cs50.h>
 #include <string.h>
 
-int count_letters(string text);
-int count_words(string word);
-int count_sentences(string sentences);
+int count_all(string text);
 int grade(string word);
 int main(void)
 {
@@ -20,7 +18,21 @@ int grade(string word)
     return 0;
 }
 
-int count_letters(string text)
+int count_all(string text)
 {
-    
+    for(int i=0;i<strlen(text);i++)
+    {
+        if(isalpha(text[i]))
+        {
+            letters++;
+        }
+        else if(text[i]==' ')
+        {
+            words++;
+        }
+        else if(text[i]=='.'||'?'||'!')
+        {
+            sentences++;
+        }
+    }
 }
