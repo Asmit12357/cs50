@@ -29,6 +29,9 @@ int main(void)
 
 int count_all(string text)
 {
+    int letters=0;
+    int words=1;
+    int sentences=0;
     for(int i=0;i<strlen(text);i++)
     {
         if(isalpha(text[i]))
