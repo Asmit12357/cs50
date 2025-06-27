@@ -3,7 +3,7 @@
 #include <string.h>
 
 int grade(string word);
-int main()
+int main(void)
 {
     string text=get_string("enter the text:");
     grade(text);
