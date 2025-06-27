@@ -7,16 +7,12 @@ int grade(string word);
 int main(void)
 {
     string text=get_string("enter the text:");
+    float L=letters/(float) words*100;
+    float S=sentences/(float) words*100;
     grade(text);
 }
 
-int grade(string word)
-{   int L,S;
-    L=
-    grade = 0.0588 * L - 0.296 * S - 15.8;
-    printf("grade is %d",grade);
-    return 0;
-}
+
 
 int count_all(string text)
 {
