@@ -30,7 +30,7 @@ int count_all(string text)
         {
             words++;
         }
-        else if(text[i]=='.'||'?'||'!')
+        else if(text[i]=='.'||text[i]=='?'||text[i]=='!')
         {
             sentences++;
         }
