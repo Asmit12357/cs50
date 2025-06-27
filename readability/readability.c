@@ -1,15 +1,16 @@
 #include <stdio.h>
 #include <cs50.h>
 #include <string.h>
+#include <math.h>
 
 int count_all(string text);
-int grade(string word);
 int main(void)
 {
     string text=get_string("enter the text:");
+    count_all(text);
     float L=letters/(float) words*100;
     float S=sentences/(float) words*100;
-    grade(text);
+    int index=0.0588 * L - 0.296 * S - 15.8;
 }
 
 
