@@ -21,9 +21,10 @@ int main(int argc,string argv[])
         return 1;
         }
 
-        intatoi(arg[1]));
-        {
-            plaintext=get_string()
-        }
+        int k=atoi(arg[1]);
+
+           string plaintext=get_string("Plaintext: ");
+           printf("Ciphertext: ")
+
     }
 }
