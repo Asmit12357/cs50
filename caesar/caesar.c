@@ -24,7 +24,12 @@ int main(int argc,string argv[])
         int k=atoi(arg[1]);
 
            string plaintext=get_string("Plaintext: ");
-           printf("Ciphertext: ")
+           printf("Ciphertext: ");
+
+           for(int j=0;j<strlen(plaintext);j++)
+           {
+              printf(("%c",plaintext[j]-65+k)%26+65);
+           }
 
     }
 }
