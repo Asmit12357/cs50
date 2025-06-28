@@ -21,6 +21,9 @@ int main(int argc,string argv[])
         return 1;
         }
 
-        else if(atoi(arg[1]))
+        intatoi(arg[1]));
+        {
+            plaintext=get_string()
+        }
     }
 }
