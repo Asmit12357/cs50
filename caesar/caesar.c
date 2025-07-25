@@ -21,6 +21,7 @@ int main(int argc,string argv[])
            printf("Usage: ./caesar key\n");
         return 1;
         }
+      }
 
         int k=atoi(argv[1]);
 
@@ -44,5 +45,4 @@ int main(int argc,string argv[])
            }
            printf("\n");
         }
-      return 0;
-    }
+      
