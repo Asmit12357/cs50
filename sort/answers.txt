@@ -1,0 +1,11 @@
+sort1 uses: bubble sort
+
+How do you know?: it took the most time large random data.
+
+sort2 uses: merge sort
+
+How do you know?: it took least time for large random data.
+
+sort3 uses: selection sort
+
+How do you know?: it was fastest in small random data.
