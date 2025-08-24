@@ -178,9 +178,9 @@ int find_min(void)
     int min=voter_count;
      for(int i=0;i<candidate_count;i++)
     {
-        if(candidate_votes<min && candidates[i].eliminated==false)
+        if(candidates[i].votes<min && candidates[i].eliminated==false)
            {
-              min=candidate[i].votes;
+              min=candidates[i].votes;
            }
         }
     return min;
@@ -192,11 +192,11 @@ bool is_tie(int min)
     int counter=0;
      for(int i=0;i<candidate_count;i++)
     {
-         if(!candidate[i].eliminated)
+         if(!candidates[i].eliminated)
             {
                eliminate++;
             }
-            if(candidate[i].votes==min)
+            if(candidates[i].votes==min)
             {
                counter++;
             }
@@ -213,9 +213,9 @@ void eliminate(int min)
 {
     for(int i=0;i<candidate_count;i++)
     {
-        if(candidate[i].votes==min)
+        if(candidates[i].votes==min)
         {
-            candidate[i].eliminated=true;
+            candidates[i].eliminated=true;
         }
     }
     return;
