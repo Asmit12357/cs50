@@ -148,9 +148,10 @@ void tabulate(void)
     {
          for(j=0;j<candidate_count;j++)
             {
-        if(candidate[i].eliminated=false)
+        if(candidate[preferences[i][j]].eliminated==false)
         {
-                votes++;
+               candidate[[i][j]].votes++;
+               break;
             }
         }
     }
