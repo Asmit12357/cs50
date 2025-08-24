@@ -164,7 +164,8 @@ bool print_winner(void)
     {
     if(candidate[i]>voter_count*0.5)
     {
-        printf("winner is %s",candidate[i])
+        printf("winner is %s",candidate[i].name);
+        return true;
     }
 }
     return false;
