@@ -176,7 +176,11 @@ int find_min(void)
 {
      for(i=0;i<candidate_count;i++)
     {
-        printf("%i,%s",voter_count,candidate[i]);
+        if(voter_count[i]<voter_count[i+1])
+           {
+  printf("%i,%s",voter_count,candidate[i]);
+           }
+        }
     return 0;
 }
 
@@ -185,7 +189,7 @@ bool is_tie(int min)
 {
      for(i=0;i<candidate_count;i++)
     {
-        
+
     return false;
 }
 
