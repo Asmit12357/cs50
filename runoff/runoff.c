@@ -150,8 +150,12 @@ void tabulate(void)
         {
             for(j=0;j<rank;j++)
             {
-                
+                votes++;
             }
+        }
+        else
+        {
+            
         }
     }
     return;
