@@ -185,10 +185,7 @@ bool is_tie(int min)
 {
      for(i=0;i<candidate_count;i++)
     {
-        if(voter_count[i]<voter_count[i+1])
-           {
-            
-           }
+        
     return false;
 }
 
