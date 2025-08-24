@@ -145,9 +145,9 @@ bool vote(int voter, int rank, string name)
 // Tabulate votes for non-eliminated candidates
 void tabulate(void)
 {
-    for(i=0;i<voter_count;i++)
+    for(int i=0;i<voter_count;i++)
     {
-         for(j=0;j<candidate_count;j++)
+         for(int j=0;j<candidate_count;j++)
             {
         if(candidate[preferences[i][j]].eliminated==false)
         {
@@ -161,7 +161,7 @@ void tabulate(void)
 
 // Print the winner of the election, if there is one
 bool print_winner(void)
-{   for(i=0;i<candidate_count;i++)
+{   for(int i=0;i<candidate_count;i++)
     {
     if(candidate[i]>voter_count*0.5)
     {
@@ -176,7 +176,7 @@ bool print_winner(void)
 int find_min(void)
 {
     int min=voter_count;
-     for(i=0;i<candidate_count;i++)
+     for(int i=0;i<candidate_count;i++)
     {
         if(candidate_votes<min && candidates[i].eliminated==false)
            {
@@ -190,7 +190,7 @@ int find_min(void)
 bool is_tie(int min)
 {   int eliminate=0;
     int counter=0;
-     for(i=0;i<candidate_count;i++)
+     for(int i=0;i<candidate_count;i++)
     {
          if(!candidate[i].eliminated)
             {
@@ -211,7 +211,7 @@ bool is_tie(int min)
 // Eliminate the candidate (or candidates) in last place
 void eliminate(int min)
 {
-    for(i=0;i<candidate_count;i++)
+    for(int i=0;i<candidate_count;i++)
     {
         if(candidate[i].votes==min)
         {
