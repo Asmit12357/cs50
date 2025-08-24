@@ -177,7 +177,7 @@ int find_min(void)
     int min=voter_count;
      for(i=0;i<candidate_count;i++)
     {
-        if(candidate_votes<min)
+        if(candidate_votes<min && candidates[i].eliminated==false)
            {
   printf("%i,%s",voter_count,candidate[i]);
            }
