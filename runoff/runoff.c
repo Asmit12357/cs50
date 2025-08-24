@@ -134,7 +134,7 @@ bool vote(int voter, int rank, string name)
     {
         for(int j=0;j< rank;j++)
         {
-        preferences[i][j]=candidate,rank;
+        preferences[voter][rank]=i;
         return true;
         }
     }
