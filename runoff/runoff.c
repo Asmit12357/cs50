@@ -130,11 +130,11 @@ bool vote(int voter, int rank, string name)
     scanf("%s",name);
     for(int i=0;i< candidate_count;i++)
     {
-    if(strcmp(name,candidate[i])==0)
+    if(strcmp(name,candidates[i].name)==0)
     {
         for(int j=0;j< rank;j++)
         {
-        int preferences[i][j]=candidate,rank;
+        preferences[i][j]=candidate,rank;
         return true;
         }
     }
