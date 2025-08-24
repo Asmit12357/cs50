@@ -149,9 +149,9 @@ void tabulate(void)
     {
          for(int j=0;j<candidate_count;j++)
             {
-        if(candidate[preferences[i][j]].eliminated==false)
+        if(candidates[preferences[i][j]].eliminated==false)
         {
-               candidate[[i][j]].votes++;
+               candidates[preferences[i][j]].votes++;
                break;
             }
         }
@@ -163,7 +163,7 @@ void tabulate(void)
 bool print_winner(void)
 {   for(int i=0;i<candidate_count;i++)
     {
-    if(candidate[i]>voter_count*0.5)
+    if(candidates[i].votes>voter_count/2)
     {
         printf("winner is %s",candidate[i].name);
         return true;
