@@ -146,16 +146,12 @@ void tabulate(void)
 {
     for(i=0;i<voter_count;i++)
     {
+         for(j=0;j<candidate_count;j++)
+            {
         if(candidate[i].eliminated=false)
         {
-            for(j=0;j<rank;j++)
-            {
                 votes++;
             }
-        }
-        else
-        {
-
         }
     }
     return;
