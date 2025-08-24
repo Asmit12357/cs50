@@ -179,7 +179,7 @@ int find_min(void)
     {
         if(candidate_votes<min && candidates[i].eliminated==false)
            {
-              candidate.votes
+              candidate.votes;
            }
         }
     return 0;
