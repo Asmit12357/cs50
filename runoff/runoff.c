@@ -190,7 +190,7 @@ bool is_tie(int min)
 {   tie=voter_count;
      for(i=0;i<candidate_count;i++)
     {
-            if(candidate[i].votes==tie)
+            if(candidate[i].votes==min)
             {
                 return true;
             }
