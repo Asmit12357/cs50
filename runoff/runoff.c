@@ -187,14 +187,24 @@ int find_min(void)
 
 // Return true if the election is tied between all candidates, false otherwise
 bool is_tie(int min)
-{   tie=voter_count;
+{   int eliminate=0;
+    int counter=0;
      for(i=0;i<candidate_count;i++)
     {
+         if(!candidate[i].eliminated)
+            {
+               eliminate++;
+            }
             if(candidate[i].votes==min)
             {
-                return true;
+               counter++;
             }
-    return false;
+        }
+        if(eliminate==counter)
+        {
+    return true;
+        }
+        return false;
 }
 
 // Eliminate the candidate (or candidates) in last place
