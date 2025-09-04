@@ -36,6 +36,11 @@ int main(int argc, char *argv[])
     fread(header,HEADER_SIZE,1,input);
     fwrite(header,HEADER_SIZE,1,output);
     // Close files
+    int16_t sample;
+    while (fread(&sample, sizeof(int16_t), 1, input))
+    {
+        sample
+    }
     fclose(input);
     fclose(output);
 }
