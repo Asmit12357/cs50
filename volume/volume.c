@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
     while (fread(&sample, sizeof(int16_t), 1, input))
     {
         sample*=factor;
-        fwrite(&sample,sizeof(int16_t,1,input));
+        fwrite(&sample,sizeof(int16_t),1,output));
     }
     fclose(input);
     fclose(output);
