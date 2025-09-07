@@ -10,33 +10,29 @@ int main(int argc, char *argv[])
     char *filters = "bgrs";
 
     // Get filter flag and check validity
-    char filter = getopt(argc, argv, filters);
-    if (filter == '?')
-    {
-        printf("Invalid filter.\n");
-        return 1;
-    }
+  // Get filter flag
+char filter = getopt(argc, argv, filters);
 
-    // Ensure only one filter
-    if (getopt(argc, argv, filters) != -1)
-    {
-        printf("Only one filter allowed.\n");
-        return 2;
-    }
+// If no valid filter provided
+if (filter == -1 || filter == '?')
+{
+    printf("Usage: ./filter [flag] infile outfile\n");
+    return 1;
+}
 
-    // Ensure proper usage
-    if (argc != optind + 2)
-    {
-        printf("Usage: ./filter [flag] infile outfile\n");
-        return 3;
-    }
+// Ensure correct number of arguments
+if (argc != optind + 2)
+{
+    printf("Usage: ./filter [flag] infile outfile\n");
+    return 2;
+}
 
     // Remember filenames
     char *infile = argv[optind];
     char *outfile = argv[optind + 1];
 
     // Open input file
-    FILE *inptr = fopen(infile, "r");
+   FILE *inptr = fopen(infile, "rb");
     if (inptr == NULL)
     {
         printf("Could not open %s.\n", infile);
@@ -44,7 +40,8 @@ int main(int argc, char *argv[])
     }
 
     // Open output file
-    FILE *outptr = fopen(outfile, "w");
+    FILE *outptr = fopen(outfile, "wb");
+
     if (outptr == NULL)
     {
         fclose(inptr);
