@@ -15,7 +15,6 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
     }
 }
 
-// Convert image to sepia
 void sepia(int height, int width, RGBTRIPLE image[height][width])
 {for (int i=0;i<height;i++)
     {for (int j = 0; j < width; j++)
@@ -33,7 +32,6 @@ void sepia(int height, int width, RGBTRIPLE image[height][width])
         }return;
 }
 
-// Reflect image horizontally
 void reflect(int height, int width, RGBTRIPLE image[height][width])
 {for (int i = 0; i < height; i++)
     {
@@ -45,8 +43,6 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
         }
     }return;
 }
-
-// Blur image
 void blur(int height, int width, RGBTRIPLE image[height][width])
 {
 RGBTRIPLE copy[height][width];
@@ -57,18 +53,18 @@ RGBTRIPLE copy[height][width];
         {
             int red = 0, green = 0, blue = 0;
             int count = 0;
-            for (int di =-1; di <= 1; di++)
+            for (int k =-1; k <= 1; k++)
             {
-                for (int dj = -1; dj <= 1; dj++)
+                for (int l = -1; l <= 1; l++)
                 {
-                    int ni = i + di;
-                    int nj = j + dj;
+                    int m = i + k;
+                    int n = j + l;
 
-                    if (ni >= 0 && ni < height && nj >= 0 && nj < width)
+                    if (m >= 0 && m< height && n >= 0 && n< width)
                     {
-                        red += image[ni][nj].rgbtRed;
-                        green += image[ni][nj].rgbtGreen;
-                        blue += image[ni][nj].rgbtBlue;
+                        red += image[m][n].rgbtRed;
+                        green += image[m][n].rgbtGreen;
+                        blue += image[m][n].rgbtBlue;
                         count++;
                     }
                 }
