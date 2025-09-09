@@ -81,7 +81,7 @@ RGBTRIPLE copy[height][width];
             copy[i][j].rgbtRed = round((float) red / count);
             copy[i][j].rgbtGreen = round((float) green / count);
             copy[i][j].rgbtBlue = round((float) blue / count);
-        }
+        }}
          for (int i = 0; i < height; i++){
         {
         for (int j = 0; j < width; j++)
