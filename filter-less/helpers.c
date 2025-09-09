@@ -1,10 +1,14 @@
 #include "helpers.h"
+#include <math.h>
 // Convert image to grayscale
 void grayscale(int height, int width, RGBTRIPLE image[height][width])
 {   for(int i=0;i<height;i++)
     {
         for(int j=0;j<width;j++)
-        {int avg = round((image[i][j].rgbtRed + image[i][j].rgbtGreen + image[i][j].rgbtBlue) / 3.0);
+        {int red=image[i][j].rgbtRed;
+            int green=image[i][j].rgbtGreen;
+            int blue=image[i][j].rgbtBlue;
+            int avg = round((image[i][j].rgbtRed + image[i][j].rgbtGreen + image[i][j].rgbtBlue) / 3.0);
 
             image[i][j].rgbtRed = avg;
             image[i][j].rgbtGreen = avg;
