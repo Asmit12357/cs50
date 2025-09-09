@@ -20,17 +20,15 @@ void sepia(int height, int width, RGBTRIPLE image[height][width])
 {for (int i=0;i<height;i++)
     {for (int j = 0; j < width; j++)
         {
-            int originalRed = image[i][j].rgbtRed;
-            int originalGreen = image[i][j].rgbtGreen;
-            int originalBlue = image[i][j].rgbtBlue;
-
-            int sepiaRed = round(.393 * originalRed + .769 * originalGreen + .189 * originalBlue);
-            int sepiaGreen = round(.349 * originalRed + .686 * originalGreen + .168 * originalBlue);
-            int sepiaBlue = round(.272 * originalRed + .534 * originalGreen + .131 * originalBlue);
-
-            image[i][j].rgbtRed = (sepiaRed > 255) ? 255 : sepiaRed;
-            image[i][j].rgbtGreen = (sepiaGreen > 255) ? 255 : sepiaGreen;
-            image[i][j].rgbtBlue = (sepiaBlue > 255) ? 255 : sepiaBlue;
+            int oRed = image[i][j].rgbtRed;
+            int oGreen = image[i][j].rgbtGreen;
+            int oBlue = image[i][j].rgbtBlue;
+            int sRed = round(.393 * oRed  + .769 * oGreen + .189 * oBlue);
+            int sGreen = round(.349 * oRed  + .686 * oGreen + .168 * oBlue);
+            int sBlue = round(.272 * oRed  + .534 * oGreen + .131 * oBlue);
+            image[i][j].rgbtRed = (sRed > 255) ? 255 : sRed;
+            image[i][j].rgbtGreen = (sGreen > 255) ? 255 : sGreen;
+            image[i][j].rgbtBlue = (sBlue > 255) ? 255 : sBlue;
         }
         }return;
 }
