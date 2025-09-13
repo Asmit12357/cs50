@@ -41,7 +41,22 @@ bool load(const char *dictionary)
         return false;
     }
     char word[LENGTH+1];
-    while(fscanf())
+    while(fscanf(file,%s,word)!=EOF)
+    {
+        node *n=malloc(sizeof(node));
+        if(n==NULL){
+            fclose(file);
+            return false;
+        }
+        strcpy(n->word,word);
+        unsigned int index =hash(word);
+        n->next=table[index];
+        table[index]=n;
+        word_count++;
+    }
+    fclose(file);
+    return true;
+    }
     return false;
 }
 
