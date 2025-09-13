@@ -6,6 +6,7 @@
 #include "dictionary.h"
 #include <stdlib.h>
 #include <stdio.h>
+int word_count=0;
 
 // Represents a node in a hash table
 typedef struct node
@@ -48,12 +49,12 @@ unsigned int hash(const char *word)
 bool load(const char *dictionary)
 {
     FILE *source = fopen(dictionary, "r");
-    if(FILE==NULL)
+    if(source==NULL)
     {
         return false;
     }
     char word[LENGTH+1];
-    while(fscanf(file,%s,word)!=EOF)
+    while(fscanf(source,"%s",word)!=EOF)
     {
         node *n=malloc(sizeof(node));
         if(n==NULL){
@@ -69,7 +70,6 @@ bool load(const char *dictionary)
     fclose(file);
     return true;
     }
-    return false;
 }
 
 // Returns number of words in dictionary if loaded, else 0 if not yet loaded
