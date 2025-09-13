@@ -38,7 +38,7 @@ bool check(const char *word)
 
 // Hashes word to a number
 unsigned int hash(const char *word)
-{   unsigned hash_value=0;
+{   unsigned int hash_value=0;
     for(int i=0;word[i]!='\0';i++)
     {
         hash_value=(hash_value*31+tolower(word[i]))%N;
@@ -75,7 +75,6 @@ bool load(const char *dictionary)
 unsigned int size(void)
 {
     return word_count;
-    return 0;
 }
 
 // Unloads dictionary from memory, returning true if successful, else false
