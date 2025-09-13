@@ -28,7 +28,7 @@ bool check(const char *word)
 // Hashes word to a number
 unsigned int hash(const char *word)
 {
-    // TODO: Improve this hash function
+
     return toupper(word[0]) - 'A';
 }
 
@@ -63,7 +63,7 @@ bool load(const char *dictionary)
 // Returns number of words in dictionary if loaded, else 0 if not yet loaded
 unsigned int size(void)
 {
-    // TODO
+    return word_count;
     return 0;
 }
 
