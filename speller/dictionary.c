@@ -2,8 +2,10 @@
 
 #include <ctype.h>
 #include <stdbool.h>
-
+#include <string.h>
 #include "dictionary.h"
+#include <stdlib.h>
+#include <stdio.h>
 
 // Represents a node in a hash table
 typedef struct node
@@ -25,7 +27,7 @@ bool check(const char *word)
    node *cursor=table[index];
    while(cursor!=NULL)
    {
-    if strcasecmp((cursor->word,word)==0)
+    if (strcasecmp(cursor->word,word)==0)
     return true;
     cursor=cursor->next;
    }
