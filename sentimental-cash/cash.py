@@ -4,4 +4,4 @@ while True:
     dollar=get_float("Change owed: ")
     if dollars>=0:
         break
-    cents=
+    coins=0;
