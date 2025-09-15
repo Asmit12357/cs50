@@ -4,5 +4,5 @@ while True:
     if(n>0)and(n<9):
         break;
 for i in range(n):
-    print(n-i-1)+print(i*#)
+    print(" "*(n-i-1)+"#"*(i+1))
 
