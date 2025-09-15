@@ -1,1 +1,2 @@
-x=str(input(""))
+x=str(input("What is your name?"))
+print(f"hello, {x}")
