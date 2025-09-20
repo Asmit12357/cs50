@@ -1,22 +1,6 @@
 import csv
 import sys
 
-
-def main():
-
-    # TODO: Check for command-line usage
-
-    # TODO: Read database file into a variable
-    
-    # TODO: Read DNA sequence file into a variable
-
-    # TODO: Find longest match of each STR in DNA sequence
-
-    # TODO: Check database for matching profiles
-
-    return
-
-
 def longest_match(sequence, subsequence):
     """Returns length of longest run of subsequence in sequence."""
 
@@ -43,16 +27,47 @@ def longest_match(sequence, subsequence):
             # If there is a match in the substring
             if sequence[start:end] == subsequence:
                 count += 1
-            
+
             # If there is no match in the substring
             else:
                 break
-        
+
         # Update most consecutive matches found
         longest_run = max(longest_run, count)
 
     # After checking for runs at each character in seqeuence, return longest run found
     return longest_run
+def main():
+     if len(sys.argv)!=3:
+         print("Usage: python dna.py data.csv sequence.txt")
+         sys.exit(1)
+
+     with open(sys.argv[1],newline='')as csvfile:
+         reader=csv.DictReader(csvfile)
+         database=list(reader)
+
+     with open(sys.argv[2]) as f:
+         sequence = f.read().strip()
+         strs = list(database[0].keys())[1:]
 
 
-main()
+
+     counts = {}
+     for subsequence in strs:
+         counts[subsequence] = longest_match(sequence, subsequence)
+
+     for person in database:   # fixed indentation
+         match = True
+
+         for subsequence in strs:
+             if int(person[subsequence]) != counts[subsequence]:
+                 match = False
+                 break
+         if match:
+             print(person["name"])
+             exit(0)
+
+     print("No match")
+
+if __name__ == "__main__":
+   main()
