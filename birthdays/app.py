@@ -30,8 +30,8 @@ def index():
         day=request.form.get("day")
 
         birthdays.append({
-            "name":name
-            "day":day
+            "name":name,
+            "day":day,
             "month":month
         })
         return redirect("/")
