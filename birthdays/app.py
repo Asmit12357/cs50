@@ -28,18 +28,16 @@ def index():
         name=request.form.get("name")
         month=request.form.get("month")
         day=request.form.get("day")
+        if name and month and day:
+            db.execute("INSERT INTO birthdays(name,month,day)VALUES(?,?,?)",name,month,day)
 
-        birthdays.append({
-            "name":name,
-            "day":day,
-            "month":month
-        })
+
         return redirect("/")
 
     else:
 
-        # TODO: Display the entries in the database on index.html
+        birthdays=db.execute("SELECT * FROM birthdays")
 
-        return render_template("index.html")
+        return render_template("index.html",birthdays=birthdays)
 
 
