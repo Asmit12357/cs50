@@ -35,7 +35,8 @@ def after_request(response):
 @login_required
 def index():
     """Show portfolio of stocks"""
-    return apology("TODO")
+    rows=db.execute(SELECT symbol,SUM(shares)as total_shares FROM trasactions WHERE)
+    return apology("")
 
 
 @app.route("/buy", methods=["GET", "POST"])
