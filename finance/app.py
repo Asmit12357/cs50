@@ -77,7 +77,16 @@ def buy():
        price=stock["price"]
        cost=shares*price
 
-       cash=db.execute("SELECT cash FROM users WHERE id=?",session["user_id'])[0]["cash"]
+       cash=db.execute("SELECT cash FROM users WHERE id=?",session["user_id"])[0]["cash"]
+       if cost>cash:
+          return apology("not enough cash")
+
+       db.execute("UPDATE users SET cash=cash-?WHERE id=?",cost,session["user_id"])
+
+       db.execute(
+           INSERT INTO transactions(user_id,symbol,shares,price)VALUES(?,?,?,?)",session["u]
+       )
+
 
     return apology("TODO")
 
