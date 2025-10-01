@@ -61,7 +61,14 @@ def index():
 @login_required
 def buy():
     """Buy shares of stock"""
-    if request.method
+    if request.method=="POST":
+       symbol=request.form.get("symbol").upper()
+       shares=request.form.get("shares")
+
+       if not symbol:
+          return apology("must provide symbol")
+       stock=lookup(symbol)
+
     return apology("TODO")
 
 
