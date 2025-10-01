@@ -38,7 +38,21 @@ def index():
     rows=db.execute(SELECT symbol,SUM(shares)as total_shares FROM trasactions WHERE user_id=?GROUP BY symbol HAVING total_shares>0",session["user_id"])
                     holdings=[]
                     total_value=0
-                    
+
+                    for row in rows:
+                       stock=lookup(row["symbol"])
+                       current_price=stock["price"]
+                       total=current_price*row["total_shares"]
+                       total_value+=total
+
+                       holdings.append({
+                           "symbol": row["symbol"],
+                           "shares": row["total_shares"],
+                           "price": usd(current_price),
+                           "total": usd(total)
+                       })
+                       
+
     return apology("")
 
 
