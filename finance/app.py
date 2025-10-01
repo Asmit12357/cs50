@@ -35,7 +35,7 @@ def after_request(response):
 @login_required
 def index():
     """Show portfolio of stocks"""
-    rows=db.execute(SELECT symbol,SUM(shares)as total_shares FROM trasactions WHERE)
+    rows=db.execute(SELECT symbol,SUM(shares)as total_shares FROM trasactions WHERE user_id=?GROUP BY symbol HAVING total_shares>0",session["user_id"])
     return apology("")
 
 
