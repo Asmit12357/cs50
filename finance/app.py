@@ -51,7 +51,7 @@ def index():
                            "price": usd(current_price),
                            "total": usd(total)
                        })
-                       
+    cash
 
     return apology("")
 
