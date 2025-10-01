@@ -77,7 +77,7 @@ def buy():
        price=stock["price"]
        cost=shares*price
 
-       cash=db.execute("SELECT cash FROM )
+       cash=db.execute("SELECT cash FROM users WHERE id=?",session["user_id'])[0]["cash"]
 
     return apology("TODO")
 
