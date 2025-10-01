@@ -74,7 +74,10 @@ def buy():
           return apology("shares must be a positive integer")
 
        shares=int(shares)
-       price=stock("price")
+       price=stock["price"]
+       cost=shares*price
+
+       cash=db.execute("SELECT cash FROM )
 
     return apology("TODO")
 
