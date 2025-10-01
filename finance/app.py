@@ -51,15 +51,17 @@ def index():
                            "price": usd(current_price),
                            "total": usd(total)
                        })
-    cash
+    cash=db.execute("SELECT cash FROM users WHERE ID=?",session["user_id"])[0]["cash"]
+    grand_total=total_value+cash
 
-    return apology("")
+    return render_template("index.html",holdings=holdings,cash=usd(cash),total=usd(grand_total))
 
 
 @app.route("/buy", methods=["GET", "POST"])
 @login_required
 def buy():
     """Buy shares of stock"""
+    if request.method
     return apology("TODO")
 
 
