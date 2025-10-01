@@ -68,6 +68,13 @@ def buy():
        if not symbol:
           return apology("must provide symbol")
        stock=lookup(symbol)
+       if stock is None:
+          return apology("invalid symbol")
+       if not shares.isdigit() or int (shares)<=0:
+          return apology("shares must be a positive integer")
+
+       shares=int(shares)
+       price=stock("price")
 
     return apology("TODO")
 
