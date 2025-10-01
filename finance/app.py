@@ -84,7 +84,7 @@ def buy():
        db.execute("UPDATE users SET cash=cash-?WHERE id=?",cost,session["user_id"])
 
        db.execute(
-           INSERT INTO transactions(user_id,symbol,shares,price)VALUES(?,?,?,?)",session["user_id]
+           INSERT INTO transactions(user_id,symbol,shares,price)VALUES(?,?,?,?)",session["user_id"]
        )
 
 
