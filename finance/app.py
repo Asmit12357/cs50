@@ -36,6 +36,9 @@ def after_request(response):
 def index():
     """Show portfolio of stocks"""
     rows=db.execute(SELECT symbol,SUM(shares)as total_shares FROM trasactions WHERE user_id=?GROUP BY symbol HAVING total_shares>0",session["user_id"])
+                    holdings=[]
+                    total_value=0
+                    
     return apology("")
 
 
