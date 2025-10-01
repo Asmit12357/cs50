@@ -84,11 +84,13 @@ def buy():
        db.execute("UPDATE users SET cash=cash-?WHERE id=?",cost,session["user_id"])
 
        db.execute(
-           INSERT INTO transactions(user_id,symbol,shares,price)VALUES(?,?,?,?)",session["user_id"]
+           INSERT INTO transactions(user_id,symbol,shares,price)VALUES(?,?,?,?)",session["user_id"],symbol,shares,price
        )
+       flash("Bought!")
+       return redirect("/")
 
-
-    return apology("TODO")
+       else:
+          return_template("buy.html")
 
 
 @app.route("/history")
