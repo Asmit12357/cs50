@@ -175,8 +175,15 @@ def register():
         password=request.form.get("password")
         confirmation=request.form.get("confirmation")
 
-        if not username or not password or not confirmation:
-           return apology("must fill all fields")
+        if not username:
+                       return apology("must provide username")
+        elif not password:
+                       return apology("must provide password")
+        elif not confirmation:
+                       return apology("must provide confirmation")
+        elif password != confirmation:
+                       return apology("passwords do not match")
+
         if password!=confirmation:
            return apology("passwords do not match")
 
