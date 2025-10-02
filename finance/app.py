@@ -187,7 +187,7 @@ def register():
         if password!=confirmation:
            return apology("passwords do not match")
 
-        existing=db.execute("SELECT * FROM USERS WHERE username=?",username)
+        existing=db.execute("SELECT * FROM users WHERE username=?",username)
         if existing:
            return apology("username already exists")
         hash_pw=generate_password_hash(password)
