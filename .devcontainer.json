@@ -164,6 +164,7 @@
         "problems.decorations.enabled": false,
         "problems.visibility": false,
         "python.terminal.executeInFileDir": true,
+        "python.terminal.shellIntegration.enabled": false,
         "remote.autoForwardPorts": true,
         "remote.autoForwardPortsSource": "process",
         "remote.otherPortsAttributes": {
@@ -263,7 +264,7 @@
     8082,
     8787
   ],
-  "image": "ghcr.io/cs50/codespace:cc8a5c5dae9fb8ed63718b19622099b06c69ef68",
+  "image": "ghcr.io/cs50/codespace:cd97273f471a3d6f3e2491f4cd0b3381712a64ab",
   "mounts": [
     {
       "source": "/var/run/docker.sock",
