@@ -1,23 +1,17 @@
 def calculate_score(results):
     score=0
     if results["https"]:
-        score+=15
+        score+=25
     if results["hsts"]:
-        score+=10
+        score+=15
     for value in results["headers"].values():
         if value:
-            score+=3
+            score+=5
     if results["ssl_certificate"]:
-        score+=15
+        score+=20
     if results["cookie_security"]:
         score+=10
-    if results["whois_info"]:
-        score+=10
-    if results["mixed_content"]:
-        score+=10
-    if results["port_reachability"]:
-        score+=10
     if results["server_leakage"]:
-        score+=8
+        score+=10
     return score
 
