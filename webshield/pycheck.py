@@ -49,10 +49,10 @@ def check_cookie_security(url):
         secure_ok=True
         http_only_ok=True
         for c in cookies:
-            c.name.lower()
-            if "ga" in nameor "gid" in name or "utm" in name:
+            name=c.name.lower()
+            if "ga" in name or "gid" in name or "utm" in name:
                continue
-            if not c.secure:
+            if not getattr(c,"secure",False):
                 secure_ok=False
             rest={k.lower():v for k,v in c.rest.items()}
             if "httponly" not in rest.keys() and rest.get("samesite","")lower()!="strict":
