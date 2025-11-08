@@ -63,7 +63,7 @@ def check_mixed_content(url):
     try:
         if not url.startswith("https://"):
             return False
-        html=request.get(url,timeout=4).text
+        html=requests.get(url,timeout=4).text
         return "http://" not in html
     except:
         return False
