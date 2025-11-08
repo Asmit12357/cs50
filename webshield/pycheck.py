@@ -67,4 +67,6 @@ def check_whois_info(url):
         return False
 def check_mixed_content(url):
     try:
-        
+        if not url.startswith("https://"):
+            return False
+        html=
