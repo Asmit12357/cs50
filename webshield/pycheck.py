@@ -37,4 +37,34 @@ def run_checks(url):
     }
 
 def check_ssl_certificate(url):
-    
+    try:
+        hostname=urlparse(url).netloc
+        ctx=ssl.create_default_context()
+        with ctx.wrap_socket(socket.socket(),server_hostname=hostname) as s:
+            s.settimeout(3)
+            s.connect((hostname,443))
+            cert=s.getpeercert()
+        return True
+    except:
+        return False
+
+def check_cookie_security(url):
+    try:
+        r=requests.get(url,timeout=4)
+        cookies=r.cookies
+        for c in cookies:
+            if(not c.secure)or("httponly" not in c._rest.keys()):
+                return False
+        return True
+    except:
+        return False
+def check_whois_info(url):
+    try:
+        domain=urlparse(url).netloc
+        data=whois.whois(domain)
+        return data.expiration_date is not None
+    except:
+        return False
+def check_mixed_content(url):
+    try:
+        
