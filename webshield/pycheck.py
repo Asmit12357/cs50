@@ -80,8 +80,5 @@ def run_checks(url):
         "headers":check_headers(url),
         "ssl_certificate":check_ssl_certificate(url),
         "cookie_security":check_cookie_security(url),
-        "whois_info":check_whois_info(url),
-        "mixed_content":check_mixed_content(url),
-        "port_reachability":check_port_reachability(url),
         "server_leakage":check_server_leakage(url)
     }
