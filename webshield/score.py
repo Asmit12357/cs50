@@ -18,6 +18,6 @@ def calculate_score(results):
     if results["port_reachability"]:
         score+=10
     if results["server_leakage"]:
-        score+=12
+        score+=8
     return score
 
