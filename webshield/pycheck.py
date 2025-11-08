@@ -29,12 +29,6 @@ def check_headers(url):
             "frame":False,
             "mime":False
         }
-def run_checks(url):
-    return{
-        "https":check_https(url),
-        "hsts":check_hsts(url),
-        "headers":check_headers(url)
-    }
 
 def check_ssl_certificate(url):
     try:
@@ -89,4 +83,19 @@ def check_port_reachability(url):
 def check_server_leakage(url):
     try:
         r=requests.get(url,timeout=3)
-        return("Server"not in r.headers)and()
+        return("Server"not in r.headers)and("X-Powered-By" not in r.headers)
+    except:
+        return False
+
+def run_checks(url):
+    return{
+        "https":check_https(url),
+        "hsts":check_hsts(url),
+        "headers":check_headers(url),
+        "ssl_certificate":check_ssl_certificate(url),
+        "cookie_security":check_cookie_security(url),
+        "whois_info":check_whois_info(url),
+        "mixed_content":check_mixed_content(url),
+        "port_reachability":check_port_reachability(url),
+        "server_leakage":check_server_leakage(url)
+    }
