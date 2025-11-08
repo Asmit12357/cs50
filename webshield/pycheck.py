@@ -66,13 +66,6 @@ def check_cookie_security(url):
         return secure_ok and http_only_ok
     except:
         return False
-def check_whois_info(url):
-    try:
-        domain=urlparse(url).netloc
-        data=whois.whois(domain)
-        return data.expiration_date is not None
-    except:
-        return False
 def check_mixed_content(url):
     try:
         if not url.startswith("https://"):
