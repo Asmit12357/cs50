@@ -66,14 +66,6 @@ def check_cookie_security(url):
         return secure_ok and http_only_ok
     except:
         return False
-def check_mixed_content(url):
-    try:
-        if not url.startswith("https://"):
-            return False
-        html=requests.get(url,timeout=4).text
-        return "http://" not in html
-    except:
-        return False
 def check_server_leakage(url):
     try:
         r=requests.get(url,timeout=3)
