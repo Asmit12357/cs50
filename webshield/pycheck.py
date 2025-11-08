@@ -1,4 +1,8 @@
 import requests
+import ssl
+import socket
+import whois
+from urllib.parse import urlparse
 
 def check_https(url):
     return url.startswith("https://")
@@ -31,3 +35,6 @@ def run_checks(url):
         "hsts":check_hsts(url),
         "headers":check_headers(url)
     }
+
+def check_ssl_certificate(url):
+    
