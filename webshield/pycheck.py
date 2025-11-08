@@ -69,4 +69,24 @@ def check_mixed_content(url):
     try:
         if not url.startswith("https://"):
             return False
-        html=
+        html=request.get(url,timeout=4).text
+        return "http://" not in html
+    except:
+        return False
+def check_port_reachability(url):
+    hostname=urlparse(url).netloc
+    ports=[21,22,23,80,139,445,3306,8080]
+    for p in ports:
+        s=socket.socket()
+        s.settimeout(0.7)
+        try:
+            s.connect((hostname,p))
+            s.close()
+            return False
+        except:
+            s.close()
+    return True
+def check_server_leakage(url):
+    try:
+        r=requests.get(url,timeout=3)
+        return("Server"not in r.headers)and()
