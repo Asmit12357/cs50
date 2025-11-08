@@ -54,10 +54,18 @@ def check_cookie_security(url):
                continue
             if not getattr(c,"secure",False):
                 secure_ok=False
-            rest={k.lower():v for k,v in c.rest.items()}
-            if "httponly" not in rest.keys() and rest.get("samesite","")lower()!="strict":
-               http_only_ok=False
+            if hasattr(c, "_rest"):
+                rest = {k.lower(): v for k, v in c._rest.items()}
+            elif hasattr(c, "rest"):
+                rest = {k.lower(): v for k, v in c.rest.items()}
+
+            # require either HttpOnly or SameSite=strict for safety
+            if "httponly" not in rest and rest.get("samesite", "").lower() != "strict":
+                http_only_ok = False
+
         return secure_ok and http_only_ok
+    except:
+        return False
 def check_whois_info(url):
     try:
         domain=urlparse(url).netloc
