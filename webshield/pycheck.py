@@ -46,12 +46,18 @@ def check_cookie_security(url):
     try:
         r=requests.get(url,timeout=4)
         cookies=r.cookies
+        secure_ok=True
+        http_only_ok=True
         for c in cookies:
-            if(not c.secure)or("httponly" not in c._rest.keys()):
-                return False
-        return True
-    except:
-        return False
+            c.name.lower()
+            if "ga" in nameor "gid" in name or "utm" in name:
+               continue
+            if not c.secure:
+                secure_ok=False
+            rest={k.lower():v for k,v in c.rest.items()}
+            if "httponly" not in rest.keys() and rest.get("samesite","")lower()!="strict":
+               http_only_ok=False
+        return secure_ok and http_only_ok
 def check_whois_info(url):
     try:
         domain=urlparse(url).netloc
