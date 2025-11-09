@@ -14,4 +14,12 @@ def calculate_score(results):
     if results["server_leakage"]:
         score+=10
     return score
+def results():
+    conn=sqlite3.connect("data.db")
+    c=conn.cursor()
+    c.execute("SELECT url,score,timestamp FROM record ORDER BY id DESC LIMIT 5")
+    results=c.fetchall()
+    conn.close()
+    return results
+
 

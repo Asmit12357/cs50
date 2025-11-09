@@ -2,6 +2,7 @@ from flask import Flask,render_template,request
 import sqlite3
 from pycheck import run_checks
 from score import calculate_score
+from score import results
 
 app=Flask(__name__,template_folder=".",static_folder=".")
 
@@ -14,13 +15,15 @@ def get_db():
 def index():
     if request.method=="POST":
         url=request.form.get("url")
-        results=run_checks(url)
-        score=calculate_score(results)
+        scan_results=run_checks(url)
+        score=calculate_score(scan_results)
         conn=get_db()
         conn.execute("INSERT INTO scans(url,score)VALUES(?,?)",(url,score))
         conn.commit()
 
-        return render_template("result.html",url=url,score=score,results=results)
+        last_scans=conn.execute("SELECT url,score,timestamp FROM scans ORDER BY id DESC LIMIT 5").fetchall()
+
+        return render_template("result.html",url=url,score=score,results=scan_results,last_scans=last_scans)
     return render_template("index.html")
 
 
@@ -31,5 +34,3 @@ def history():
     return render_template("history.html",rows=rows)
 if __name__=="__main__":
    app.run(debug=True)
-
-
